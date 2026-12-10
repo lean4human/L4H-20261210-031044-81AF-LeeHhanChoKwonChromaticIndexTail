@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix real numbers $c>0$ and $\\beta>1+c$. For sufficiently large natural numbers $t$, set",
+      "id": "parameters",
+      "lean_fragment": "  ∀ c β : ℝ, 0 < c → 1 + c < β → ∃ C : ℝ, ∃ T : ℕ, ∀ t : ℕ, T ≤ t →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\n\\epsilon_t&=2^{-t^{1+c}},\\\\\nk_t&=\\left\\lceil 3\\log_2(t^2/\\epsilon_t)\\right\\rceil,\\\\\nm_t&=\\left\\lceil\\log_2 t\\right\\rceil,\\\\\n\\alpha_t&=\\left\\lceil\\beta t\\log_2(1/\\epsilon_t)\\right\\rceil.\n\\end{aligned}\n$$",
+      "id": "parameter-family",
+      "lean_fragment": "noncomputable def LeeHhanChoKwonTail.eps (c : ℝ) (t : ℕ) : ℝ := (2 : ℝ) ^ (-((t : ℝ) ^ (1 + c)))\nnoncomputable def LeeHhanChoKwonTail.kParam (c : ℝ) (t : ℕ) : ℕ := ⌈3 * Real.logb 2 ((t : ℝ) ^ 2 / LeeHhanChoKwonTail.eps c t)⌉₊\nnoncomputable def LeeHhanChoKwonTail.alphaParam (c β : ℝ) (t : ℕ) : ℕ := ⌈β * t * Real.logb 2 (1 / LeeHhanChoKwonTail.eps c t)⌉₊\n\ndef wishpool_target_prop : Prop :=\n  ∀ c β : ℝ, 0 < c → 1 + c < β → ∃ C : ℝ, ∃ T : ℕ, ∀ t : ℕ, T ≤ t →\n    LeeHhanChoKwonTail.tailProb (LeeHhanChoKwonTail.kParam c t) (⌈Real.logb 2 (t : ℝ)⌉₊) (LeeHhanChoKwonTail.alphaParam c β t) (C * t * Real.logb 2 t) < LeeHhanChoKwonTail.eps c t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On $k_t$ vertices, sample $\\alpha_t$ edges independently and uniformly from the $m_t$-element subsets. Let $H_t$ be the resulting hypergraph, retaining each sampled occurrence as an edge even when its vertex set repeats. Its chromatic index $\\chi^{\\prime}(H_t)$ is the least number of colors needed to assign different colors to any two distinct edge occurrences with a common vertex.",
+      "id": "ordered-edge-samples",
+      "lean_fragment": "noncomputable def LeeHhanChoKwonTail.tailProb (k m α : ℕ) (x : ℝ) : ℝ :=\n  (((Fintype.piFinset (Function.const (Fin α) ((Finset.univ : Finset (Fin k)).powersetCard m))).filter fun e => x < LeeHhanChoKwonTail.chromaticIndex e).card : ℝ) /\n    ((((Finset.univ : Finset (Fin k)).powersetCard m)).card ^ α : ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On $k_t$ vertices, sample $\\alpha_t$ edges independently and uniformly from the $m_t$-element subsets. Let $H_t$ be the resulting hypergraph, retaining each sampled occurrence as an edge even when its vertex set repeats. Its chromatic index $\\chi^{\\prime}(H_t)$ is the least number of colors needed to assign different colors to any two distinct edge occurrences with a common vertex.",
+      "id": "chromatic-index",
+      "lean_fragment": "noncomputable def LeeHhanChoKwonTail.chromaticIndex {k α : ℕ} (e : Fin α → Finset (Fin k)) : ℕ :=\n  sInf {c | ∃ f : Fin α → Fin c, ∀ i j, i ≠ j → (e i ∩ e j).Nonempty → f i ≠ f j}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do there exist a real constant $C$ and a natural threshold $T$ such that every natural $t\\ge T$ satisfies",
+      "id": "eventual-threshold",
+      "lean_fragment": "  ∀ c β : ℝ, 0 < c → 1 + c < β → ∃ C : ℝ, ∃ T : ℕ, ∀ t : ℕ, T ≤ t →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\Pr\\bigl[\\chi'(H_t)>C t\\log_2 t\\bigr]<\\epsilon_t.\n$$",
+      "id": "strict-tail-bound",
+      "lean_fragment": "    LeeHhanChoKwonTail.tailProb (LeeHhanChoKwonTail.kParam c t) (⌈Real.logb 2 (t : ℝ)⌉₊) (LeeHhanChoKwonTail.alphaParam c β t) (C * t * Real.logb 2 t) < LeeHhanChoKwonTail.eps c t",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-11a5383c4d1c33286dcc45b50713cb622c9e2506",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target fixes an exact family inside the stated asymptotic regime and defines the tail probability by counting ordered independent samples. Each draw keeps its own edge index.",
+      "credit": "Wonjun Lee, Minki Hhan, Gil Young Cho and Hyukjoon Kwon posed this conjecture in arXiv:2507.17871v3. TrureTuring supplies a formal disproof for the frozen target at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+      "motivation": "Intersecting control sets require different layers in the edge-colouring model for parallel MCX gates. The conjecture asks whether a bound of order t log t can meet the prescribed small failure budget.",
+      "statement": "Fix real numbers $c>0$ and $\\beta>1+c$. For sufficiently large natural numbers $t$, set\n\n$$\n\\begin{aligned}\n\\epsilon_t&=2^{-t^{1+c}},\\\\\nk_t&=\\left\\lceil 3\\log_2(t^2/\\epsilon_t)\\right\\rceil,\\\\\nm_t&=\\left\\lceil\\log_2 t\\right\\rceil,\\\\\n\\alpha_t&=\\left\\lceil\\beta t\\log_2(1/\\epsilon_t)\\right\\rceil.\n\\end{aligned}\n$$\n\nOn $k_t$ vertices, sample $\\alpha_t$ edges independently and uniformly from the $m_t$-element subsets. Let $H_t$ be the resulting hypergraph, retaining each sampled occurrence as an edge even when its vertex set repeats. Its chromatic index $\\chi^{\\prime}(H_t)$ is the least number of colors needed to assign different colors to any two distinct edge occurrences with a common vertex.\n\nDo there exist a real constant $C$ and a natural threshold $T$ such that every natural $t\\ge T$ satisfies\n\n$$\n\\Pr\\bigl[\\chi'(H_t)>C t\\log_2 t\\bigr]<\\epsilon_t.\n$$",
+      "title": "Lee–Hhan–Cho–Kwon's chromatic index tail conjecture for random uniform hypergraphs"
+    },
+    "zh": {
+      "contribution": "Lean 目标在论文的增长区间内固定一个精确参数族，并以独立有序样本的计数比定义尾概率。每次抽样的边均保留自己的索引。",
+      "credit": "Wonjun Lee、Minki Hhan、Gil Young Cho 和 Hyukjoon Kwon 在 arXiv:2507.17871v3 提出猜想。TrureTuring 在固定提交 60e05b8f00446405fcf3d4251896a4c004852ef7 提供了冻结命题的形式化否证。",
+      "motivation": "在多控非门的并行调度模型中，控制位集合相交的门操作需要分层。猜想询问 t log t 量级的层数上界能否满足指定的极小失败概率。",
+      "statement": "任取实数 $c>0$ 和 $\\beta>1+c$。对充分大的自然数 $t$，令\n\n$$\n\\begin{aligned}\n\\epsilon_t&=2^{-t^{1+c}},\\\\\nk_t&=\\left\\lceil 3\\log_2(t^2/\\epsilon_t)\\right\\rceil,\\\\\nm_t&=\\left\\lceil\\log_2 t\\right\\rceil,\\\\\n\\alpha_t&=\\left\\lceil\\beta t\\log_2(1/\\epsilon_t)\\right\\rceil.\n\\end{aligned}\n$$\n\n在 $k_t$ 个顶点上，从所有 $m_t$ 元子集中独立均匀地抽取 $\\alpha_t$ 条边，得到超图 $H_t$。每次抽样都计作一条边，即使抽到的顶点集与此前相同。边色数 $\\chi^{\\prime}(H_t)$ 是给所有边染色所需的最少颜色数，要求任意两条不同的边只要有共同顶点就必须异色。\n\n是否存在实常数 $C$ 和自然数阈值 $T$，使得每个自然数 $t\\ge T$ 都满足\n\n$$\n\\Pr\\bigl[\\chi'(H_t)>C t\\log_2 t\\bigr]<\\epsilon_t.\n$$",
+      "title": "Lee、Hhan、Cho 与 Kwon 的随机均匀超图边色数尾概率猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-031044-81AF-LeeHhanChoKwonChromaticIndexTail",
+  "review_scope": {
+    "boundary_cases": "Increasing the cutoff to at least two preserves eventuality. There m is positive and at most k and the probability denominator is positive. The natural cutoff is inclusive and both tail inequalities are strict.",
+    "correspondence": {
+      "conclusion": "For each admissible pair, a single real coefficient and natural cutoff must make the strict exceedance probability strictly smaller than epsilon at every natural t at or above the cutoff.",
+      "correspondence": "The bilingual statement and assumptions express the same data, binder order and strict comparisons as the frozen Lean target. Each proposal clause quotes the frozen English README and the corresponding Target fragment verbatim.",
+      "definitions": "Section 4 describes a uniform hypergraph, parallel scheduling by proper edge colouring and independently sampled edges. Lean uses finite occurrence indices and defines the probability as a finite counting ratio.",
+      "hypotheses": "The real outer constants satisfy c>0 and beta>1+c. The selected identity log base two of reciprocal epsilon = t^(1+c) implies Eqs. (85)–(86), and the model counts use natural ceilings.",
+      "reviewer": "site-review-j1LbsYimkkiiA7TmemZ6PVijigttm4T0grSukgu-Sko",
+      "scope": "The formalization uses one exact parameter family in the authors’ scaling regime and retains repeated occurrences under independent sampling. Eq. (87) gives the earlier weaker tail estimate and the gluing question on main-text p. 3 concerns a different construction.",
+      "source_statement": "The final sentence of Supplemental Section 4 on printed p. 18 (PDF p. 26) conjectures an O(t log t) chromatic-index bound with failure probability smaller than epsilon."
+    },
+    "dependencies": "The target directly imports Mathlib logarithms and simple graph colouring. The definitions use finite-set products, subset cardinality, real powers and natural ceilings. The proposed disproof imports the pinned TrureTuring module.",
+    "domains": "The outer parameters, the bound coefficient and the probabilities are real. The asymptotic variable, cutoff and counts are natural. An outcome is a sequence of alpha indexed m-element subsets of a k-element vertex set.",
+    "nonvacuity": "The pair c=1 and beta=3 is admissible. For t at least two the sample space contains at least one permitted tuple, and the natural t values above any threshold are unbounded.",
+    "preparer": "site-publication-11a5383c4d1c33286dcc45b50713cb622c9e2506",
+    "reviewer": "site-review-j1LbsYimkkiiA7TmemZ6PVijigttm4T0grSukgu-Sko",
+    "source_sha256": "fc3754cc499a9937396f613183bffb86d4044ceb17e2d7f7068f792f326fa4f7",
+    "target_digest": "780ea2db2444913764040749c9d19ecf0226716dbbf27469a9ab5c0ce69b87cd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Wonjun Lee",
+      "Minki Hhan",
+      "Gil Young Cho",
+      "Hyukjoon Kwon"
+    ],
+    "locator": "arXiv:2507.17871v3. Supplemental Material §4, “Parallel execution of MCX gates”, printed p. 18 (PDF p. 26), final sentence after Eq. (87).",
+    "path": "README.md",
+    "prior_credit": "Lee, Hhan, Cho, and Kwon posed the conjecture. TrureTuring formalized its refutation for the exact parameter family and sampling model stated here. The fixed Lean theorem negates the full eventual bound by specializing to $c=1$ and $\\beta=3$.",
+    "revision": "11a5383c4d1c33286dcc45b50713cb622c9e2506",
+    "sha256": "fc3754cc499a9937396f613183bffb86d4044ceb17e2d7f7068f792f326fa4f7"
+  },
+  "source_digest": "fc3754cc499a9937396f613183bffb86d4044ceb17e2d7f7068f792f326fa4f7",
+  "sources": {
+    "README.md": {
+      "sha256": "fc3754cc499a9937396f613183bffb86d4044ceb17e2d7f7068f792f326fa4f7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Log.Base\nimport Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex\n\nnoncomputable def LeeHhanChoKwonTail.chromaticIndex {k α : ℕ} (e : Fin α → Finset (Fin k)) : ℕ :=\n  sInf {c | ∃ f : Fin α → Fin c, ∀ i j, i ≠ j → (e i ∩ e j).Nonempty → f i ≠ f j}\nopen Classical in\nnoncomputable def LeeHhanChoKwonTail.tailProb (k m α : ℕ) (x : ℝ) : ℝ :=\n  (((Fintype.piFinset (Function.const (Fin α) ((Finset.univ : Finset (Fin k)).powersetCard m))).filter fun e => x < LeeHhanChoKwonTail.chromaticIndex e).card : ℝ) /\n    ((((Finset.univ : Finset (Fin k)).powersetCard m)).card ^ α : ℕ)\n\nnoncomputable def LeeHhanChoKwonTail.eps (c : ℝ) (t : ℕ) : ℝ := (2 : ℝ) ^ (-((t : ℝ) ^ (1 + c)))\nnoncomputable def LeeHhanChoKwonTail.kParam (c : ℝ) (t : ℕ) : ℕ := ⌈3 * Real.logb 2 ((t : ℝ) ^ 2 / LeeHhanChoKwonTail.eps c t)⌉₊\nnoncomputable def LeeHhanChoKwonTail.alphaParam (c β : ℝ) (t : ℕ) : ℕ := ⌈β * t * Real.logb 2 (1 / LeeHhanChoKwonTail.eps c t)⌉₊\n\ndef wishpool_target_prop : Prop :=\n  ∀ c β : ℝ, 0 < c → 1 + c < β → ∃ C : ℝ, ∃ T : ℕ, ∀ t : ℕ, T ≤ t →\n    LeeHhanChoKwonTail.tailProb (LeeHhanChoKwonTail.kParam c t) (⌈Real.logb 2 (t : ℝ)⌉₊) (LeeHhanChoKwonTail.alphaParam c β t) (C * t * Real.logb 2 t) < LeeHhanChoKwonTail.eps c t\n",
+    "state": "preparing",
+    "target_digest": "780ea2db2444913764040749c9d19ecf0226716dbbf27469a9ab5c0ce69b87cd"
+  },
+  "target_id": "proposition"
+}

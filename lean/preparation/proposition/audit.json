@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The two strict antecedents exclude c equal to zero and beta equal to 1+c.",
+      "clause": "parameters",
+      "conclusion": "The eventual probability claim is required for every admissible pair of real parameters.",
+      "definitions": "The two real parameters stay fixed throughout the asymptotic family indexed by t.",
+      "dependencies": "The parameter constraints use real addition and order, and the proposition binds natural t later.",
+      "hypotheses": "The antecedents require c strictly positive and beta strictly greater than 1+c.",
+      "nonvacuity": "The pair c=1 and beta=3 satisfies both strict inequalities and lies in the quantified family.",
+      "quantifiers": "The universal real binders c and beta precede both hypotheses and all witnesses for the bound.",
+      "scope_and_credit": "The inequalities specify the regime described by Lee, Hhan, Cho and Kwon after Eqs. (85)–(86).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One may raise the cutoff to at least two. Then epsilon is positive and at most one, and 1 ≤ m ≤ k.",
+      "clause": "parameter-family",
+      "conclusion": "The sample space, its tail threshold and its failure budget use the same parameter family and value of t.",
+      "definitions": "The budget epsilon is a real power of two. The natural ceilings define k, m and alpha from the displayed expressions.",
+      "dependencies": "Mathlib real powers, base-two logarithms and natural ceilings implement the parameters, with m inlined in the claim.",
+      "hypotheses": "For positive t and fixed c greater than zero, the base-two logarithm of reciprocal epsilon is exactly t^(1+c).",
+      "nonvacuity": "Each natural t at or above two gives an m-element subset because k is at least m, so sampling is well defined.",
+      "quantifiers": "Once an admissible pair is fixed, the formulas determine the model parameters at every sufficiently large natural t.",
+      "scope_and_credit": "The exact epsilon family satisfies Eqs. (85)–(86) because c>0 and 1+c<beta. The base and rounding specify the formalized family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For t at least two, m is at most k and the denominator is positive. Equal subsets may occur in different positions.",
+      "clause": "ordered-edge-samples",
+      "conclusion": "Dividing the number of event tuples by the number of all tuples computes the independent uniform probability.",
+      "definitions": "An outcome maps Fin alpha to subsets of Fin k. Each tuple has the same probability under uniform independent sampling.",
+      "dependencies": "The sample space uses powersetCard and piFinset. The denominator is the subset count raised to alpha.",
+      "hypotheses": "The numbers of vertices and draws and the subset size use the specified rounded values. Different positions may have equal subsets.",
+      "nonvacuity": "Whenever m is at most k, a permitted subset exists, and repeating it gives one permitted outcome.",
+      "quantifiers": "Each of the alpha draw positions independently ranges over all m-element subsets of the same k vertices.",
+      "scope_and_credit": "The indexed occurrence model reflects the repeated control-set draws of Algorithm 2 and the independent trials in Eqs. (78)–(79).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two different indices with the same nonempty subset require different colours. A draw is never compared with itself.",
+      "clause": "chromatic-index",
+      "conclusion": "The least feasible colour count gives a partition into that many classes whose members have disjoint vertex sets.",
+      "definitions": "The natural infimum is the least count admitting a colouring of the indexed samples.",
+      "dependencies": "The definition uses finite colour and draw indices, finite-set intersection and a natural-number infimum.",
+      "hypotheses": "Colours must differ for two distinct indices whenever their vertex sets have nonempty intersection.",
+      "nonvacuity": "Assigning one colour to each index yields a feasible colouring and ensures the minimum is defined.",
+      "quantifiers": "The colouring covers every draw index, with the colour constraint quantified over every pair of distinct indices.",
+      "scope_and_credit": "The definition formalizes the edge-colouring model for parallel gate scheduling on printed p. 17, before Eq. (77).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Raising T to at least two removes small inputs. There, increasing C to a positive value can only shrink the tail event.",
+      "clause": "eventual-threshold",
+      "conclusion": "The same C and T must work for every subsequent natural t at the chosen values of c and beta.",
+      "definitions": "The coefficient C expresses the Big-O upper bound and the threshold T expresses the eventual range.",
+      "dependencies": "Target line 16 gives the quantifier order, and the next line uses the same witness C in the threshold.",
+      "hypotheses": "A natural t contributes to the assertion when T is at most t, including at t equal to T.",
+      "nonvacuity": "For every natural T there are arbitrarily large natural t at least T, so the witness claim has an unbounded test range.",
+      "quantifiers": "For each admissible c and beta, a real C and natural T are chosen before universally quantifying natural t.",
+      "scope_and_credit": "These witnesses express the eventual O(t log t) assertion posed after Eq. (87) in Supplemental Section 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An outcome exactly at the colour threshold lies outside the event. Probability equal to epsilon fails the asserted bound.",
+      "clause": "strict-tail-bound",
+      "conclusion": "The probability of strict exceedance must itself be strictly less than the prescribed positive epsilon.",
+      "definitions": "The tail event is that the chromatic index, cast to a real, strictly exceeds C times t times log base two of t.",
+      "dependencies": "Target line 8 filters by strict exceedance and line 17 strictly compares the resulting ratio with epsilon.",
+      "hypotheses": "The colour threshold and the failure budget use the same t with the fixed admissible c and beta.",
+      "nonvacuity": "The denominator is positive in the eventual range and epsilon is a positive budget tending to zero.",
+      "quantifiers": "For each t at least T, the probability ranges over the independent ordered edge samples at that t.",
+      "scope_and_credit": "The authors pose the strict budget after Eq. (87). The fixed TrureTuring result negates this exact eventual claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "642a73ed3592db19bfb724348023bcc1898dd79926b565b131ceb229abd2e4ab",
+  "repository": "lean4human/L4H-20261210-031044-81AF-LeeHhanChoKwonChromaticIndexTail",
+  "reviewer_operation": "site-review-j1LbsYimkkiiA7TmemZ6PVijigttm4T0grSukgu-Sko",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Supplemental Section 4 specifies the parameters, edge-colouring rule and independent samples on printed p. 17, including Eqs. (77)–(79). Printed p. 18 gives the asymptotic regime and poses the strict failure-budget conjecture after Eq. (87). The frozen text gives the chosen admissible parameter family, natural rounding and all quantifiers. The six anchored clauses cover those definitions and both strict comparisons. The bilingual text carries the same obligations. The earlier bound at Eq. (87) has a weaker failure budget.",
+  "source_digest": "fc3754cc499a9937396f613183bffb86d4044ceb17e2d7f7068f792f326fa4f7",
+  "target_id": "proposition"
+}

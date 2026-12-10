@@ -24,6 +24,30 @@
           "value": "边色数给出并行执行所抽得的门所需的最少层数，同层各门的控制位集合须两两不交。猜想询问 $O(t\\log t)$ 的层数上界能否满足指定的失败概率预算 $\\epsilon_t$。"
         }
       },
+      "review": {
+        "boundary_cases": "Increasing the cutoff to at least two preserves eventuality. There m is positive and at most k and the probability denominator is positive. The natural cutoff is inclusive and both tail inequalities are strict.",
+        "correspondence": {
+          "conclusion": "For each admissible pair, a single real coefficient and natural cutoff must make the strict exceedance probability strictly smaller than epsilon at every natural t at or above the cutoff.",
+          "correspondence": "The bilingual statement and assumptions express the same data, binder order and strict comparisons as the frozen Lean target. Each proposal clause quotes the frozen English README and the corresponding Target fragment verbatim.",
+          "definitions": "Section 4 describes a uniform hypergraph, parallel scheduling by proper edge colouring and independently sampled edges. Lean uses finite occurrence indices and defines the probability as a finite counting ratio.",
+          "hypotheses": "The real outer constants satisfy c>0 and beta>1+c. The selected identity log base two of reciprocal epsilon = t^(1+c) implies Eqs. (85)–(86), and the model counts use natural ceilings.",
+          "reviewer": "site-review-j1LbsYimkkiiA7TmemZ6PVijigttm4T0grSukgu-Sko",
+          "scope": "The formalization uses one exact parameter family in the authors’ scaling regime and retains repeated occurrences under independent sampling. Eq. (87) gives the earlier weaker tail estimate and the gluing question on main-text p. 3 concerns a different construction.",
+          "source_statement": "The final sentence of Supplemental Section 4 on printed p. 18 (PDF p. 26) conjectures an O(t log t) chromatic-index bound with failure probability smaller than epsilon."
+        },
+        "dependencies": "The target directly imports Mathlib logarithms and simple graph colouring. The definitions use finite-set products, subset cardinality, real powers and natural ceilings. The proposed disproof imports the pinned TrureTuring module.",
+        "domains": "The outer parameters, the bound coefficient and the probabilities are real. The asymptotic variable, cutoff and counts are natural. An outcome is a sequence of alpha indexed m-element subsets of a k-element vertex set.",
+        "evidence": {
+          "audit_sha256": "8832dfbd8af2c0930d8d6e2e8d3b43eb84aea98b9303db852141f469f5ae2f2b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "642a73ed3592db19bfb724348023bcc1898dd79926b565b131ceb229abd2e4ab"
+        },
+        "nonvacuity": "The pair c=1 and beta=3 is admissible. For t at least two the sample space contains at least one permitted tuple, and the natural t values above any threshold are unbounded.",
+        "preparer": "site-publication-11a5383c4d1c33286dcc45b50713cb622c9e2506",
+        "reviewer": "site-review-j1LbsYimkkiiA7TmemZ6PVijigttm4T0grSukgu-Sko",
+        "source_sha256": "fc3754cc499a9937396f613183bffb86d4044ceb17e2d7f7068f792f326fa4f7",
+        "target_digest": "780ea2db2444913764040749c9d19ecf0226716dbbf27469a9ab5c0ce69b87cd"
+      },
       "source": {
         "authors": [
           "Wonjun Lee",
@@ -37,7 +61,7 @@
         "revision": "11a5383c4d1c33286dcc45b50713cb622c9e2506",
         "sha256": "fc3754cc499a9937396f613183bffb86d4044ceb17e2d7f7068f792f326fa4f7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "780ea2db2444913764040749c9d19ecf0226716dbbf27469a9ab5c0ce69b87cd"
     }
   }
